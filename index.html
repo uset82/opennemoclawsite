@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenNemoClaw - Personal Agent Framework</title>
+    <meta name="description" content="Secure creation, deployment, and management of AI agents. Natively integrated with OpenRouter.">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glow-border"></div>
+    <div class="star-field"></div>
+    
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-logo-container">
+                <img src="grok-image-f66481d2-d486-439a-9385-191119ff5e26.png" alt="OpenNemoClaw Logo" class="main-hero-img">
+            </div>
+            <p class="tagline">The Personal Agent Framework That Actually Does Things.</p>
+            <p class="description">
+                A powerful local sandbox environment for testing and managing intelligent AI agents. Completely isolated filesystem access with seamless OpenRouter integration.
+            </p>
+            <div class="badge-container">
+                <span class="new-badge">NEW</span>
+                <span class="badge-text">First-class support for OpenRouter natively integrated</span>
+            </div>
+        </section>
+
+        <!-- Focus Section -->
+        <section class="focus-section">
+            <h2 class="section-title">⟩ Just Bring Your API Key</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>OpenRouter Integrated</h3>
+                    <p>No complex configurations required. OpenNemoClaw comes natively configured to connect to OpenRouter out-of-the-box.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Interactive Onboarding</h3>
+                    <p>Securely enter your API key without leaking it into your shell history using the interactive wizard.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Secure & Sandboxed</h3>
+                    <p>Agents run in an isolated Docker environment, meaning malicious or hallucinating agents cannot touch your local host machine.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Start Section -->
+        <section class="quick-start">
+            <h2 class="section-title">⟩ Quick Start</h2>
+            <p class="section-subtitle">Runs on Mac, Windows, or Linux. Requires Node 18+ and Docker Desktop.</p>
+            
+            <div class="terminal-container">
+                <div class="terminal-header">
+                    <div class="terminal-tabs">
+                        <button class="tab active" data-target="windows">Windows (PowerShell)</button>
+                        <button class="tab" data-target="linux">Linux / macOS</button>
+                    </div>
+                </div>
+                
+                <div class="terminal-body" id="windows">
+                    <pre><code id="code-windows">iwr -useb https://raw.githubusercontent.com/uset82/opennemoclaw/main/scripts/install.ps1 | iex</code></pre>
+                    <button class="copy-btn" onclick="copyCode('code-windows', this)">Copy</button>
+                </div>
+                
+                <div class="terminal-body hidden" id="linux">
+                    <pre><code id="code-linux">curl -fsSL https://raw.githubusercontent.com/uset82/opennemoclaw/main/scripts/install.sh | bash</code></pre>
+                    <button class="copy-btn" onclick="copyCode('code-linux', this)">Copy</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Configuration Steps -->
+        <section class="steps-section">
+            <h2 class="section-title">⟩ Configure the Engine</h2>
+            <div class="steps-list">
+                <div class="step-card">
+                    <div class="step-num">1</div>
+                    <div class="step-content">
+                        <h3>Set OpenRouter as Default</h3>
+                        <pre><code>nemoclaw config set inference.defaultProvider openrouter</code></pre>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">2</div>
+                    <div class="step-content">
+                        <h3>Set the Model</h3>
+                        <pre><code>nemoclaw config set inference.defaultModel openrouter/free</code></pre>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">3</div>
+                    <div class="step-content">
+                        <h3>Set API Key Securely</h3>
+                        <pre><code>nemoclaw onboard</code></pre>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">4</div>
+                    <div class="step-content">
+                        <h3>Start an Agent</h3>
+                        <pre><code>nemoclaw create demo-agent --blueprint basic-agent
+nemoclaw start demo-agent</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
